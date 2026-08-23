@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>打开抖音推荐页</title>
+<style>
+  body{background:#000;color:#fff;font-family:sans-serif;text-align:center;padding-top:25vh;margin:0}
+  .logo{width:72px;height:72px;margin:0 auto 16px;border-radius:18px;
+        background:linear-gradient(135deg,#25F4EE,#FE2C55);display:flex;align-items:center;justify-content:center;font-size:36px}
+  h1{font-size:20px;margin:8px 0}
+  p{color:#999;font-size:13px;margin:6px 0 28px}
+  button{background:#FE2C55;color:#fff;border:0;padding:14px 44px;border-radius:8px;font-size:16px;width:78%;max-width:320px}
+  .tip{color:#666;font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+  <div class="logo">♪</div>
+  <h1>打开抖音推荐页</h1>
+  <p>点击按钮后，在系统弹窗中选择「打开」</p >
+  <button onclick="openDy()">打开目标视频</button>
+  <div class="tip">需已安装抖音；微信内请点右上角「在浏览器打开」</div>
+
+<script>
+function openDy(){
+  // 抖音推荐页（首页feed）scheme
+  var scheme = 'snssdk1128://feed?refer=web';
+  // 没装抖音时的兜底：跳抖音官网
+  var fallback = 'https://www.douyin.com/';
+
+  var t = Date.now();
+  window.location.href = scheme;
+  setTimeout(function(){
+    // 2.5秒后如果页面还可见，说明没唤起成功
+    if (!document.hidden && Date.now() - t < 3000) {
+      window.location.href = fallback;
+    }
+  }, 2500);
+}
+</script>
+</body>
+</html>
